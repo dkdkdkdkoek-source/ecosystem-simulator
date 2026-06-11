@@ -1,0 +1,169 @@
+ <!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 생태계 밸런스 시뮬레이터</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    background:#f4fff4;
+}
+
+h1{
+    text-align:center;
+    color:green;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+label{
+    font-weight:bold;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    background:#eef;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌱 AI 생태계 밸런스 시뮬레이터</h1>
+
+<div class="box">
+
+<p>생태계 요소를 조절하고 결과를 확인해보세요!</p>
+
+<label>🐝 벌 개체 수: <span id="beeValue">50</span></label>
+<input type="range" id="bee" min="0" max="100" value="50" style="width:100%;">
+
+<br><br>
+
+<label>🌳 숲 면적: <span id="forestValue">50</span></label>
+<input type="range" id="forest" min="0" max="100" value="50" style="width:100%;">
+
+<br><br>
+
+<label>🏭 환경오염 정도: <span id="pollutionValue">50</span></label>
+<input type="range" id="pollution" min="0" max="100" value="50" style="width:100%;">
+
+<br><br>
+
+<button onclick="simulate()">시뮬레이션 실행</button>
+
+<div class="result" id="result">
+결과가 여기에 표시됩니다.
+</div>
+
+</div>
+
+<script>
+
+const bee = document.getElementById("bee");
+const forest = document.getElementById("forest");
+const pollution = document.getElementById("pollution");
+
+bee.oninput = () =>
+document.getElementById("beeValue").innerText = bee.value;
+
+forest.oninput = () =>
+document.getElementById("forestValue").innerText = forest.value;
+
+pollution.oninput = () =>
+document.getElementById("pollutionValue").innerText = pollution.value;
+
+function simulate(){
+
+let beeValue = Number(bee.value);
+let forestValue = Number(forest.value);
+let pollutionValue = Number(pollution.value);
+
+let score =
+(beeValue * 0.4) +
+(forestValue * 0.4) +
+((100 - pollutionValue) * 0.2);
+
+let biodiversity;
+let message;
+
+if(score >= 70){
+
+biodiversity = "🟢 높음";
+
+message = `
+생물다양성이 높습니다.<br><br>
+✔ 다양한 생물이 서식할 수 있습니다.<br>
+✔ 생태계가 안정적입니다.<br>
+✔ 환경 변화에 잘 적응합니다.<br>
+✔ 식량 생산이 안정적입니다.
+`;
+
+}
+else if(score >= 40){
+
+biodiversity = "🟡 보통";
+
+message = `
+생물다양성이 보통 수준입니다.<br><br>
+✔ 일부 생물 종 감소 가능<br>
+✔ 생태계 안정성 감소<br>
+✔ 지속적인 관리 필요
+`;
+
+}
+else{
+
+biodiversity = "🔴 낮음";
+
+message = `
+생물다양성이 낮습니다.<br><br>
+✔ 식물 감소<br>
+✔ 먹이사슬 불안정<br>
+✔ 생태계 회복력 감소<br>
+✔ 멸종 위험 증가
+`;
+
+}
+
+document.getElementById("result").innerHTML =
+`
+<h2>결과</h2>
+생물다양성 수준 : <b>${biodiversity}</b>
+<br><br>
+${message}
+`;
+
+}
+
+</script>
+
+</body>
+</html>
